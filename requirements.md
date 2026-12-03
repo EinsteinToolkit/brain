@@ -56,16 +56,38 @@ Constraints inherited from `CLAUDE.md`:
 - Keep files small; refactor repeated logic into shared helpers.
 - Write tests to verify behavior and avoid regressions.
 
+## R3 — Per-thorn AGENTS.md (2026-12-03)
+
+> "Update the repos/brain to note that individual thorns might have an AGENTS.md
+> that can point to additional additional brain/wiki type documentation."
+
+Acceptance:
+
+- [x] `index.md` tells the assistant that a thorn may have an `AGENTS.md`, and
+      that the file can point at additional documentation of the same kind as
+      this brain or a wiki. The assistant still loads the one routed topic file.
+- [x] `layout.md` records the path (thorn root, beside the CCL files) and that
+      the flesh and the CST ignore the file.
+- [x] `README.md` carries the note for a human.
+- [x] No new topic file, so the routing table is unchanged.
+- [x] `tests/test_brain_consistency.py` fails if the note disappears from
+      `index.md`, `layout.md`, or `README.md`.
+
+The request's doubled "additional" is recorded as given. The docs say it once.
+A search of this checkout on 2026-12-03 found no thorn `AGENTS.md` yet; the
+note is that a thorn might have one.
+
 ## Standing: keep the brain's wiring intact
 
 `tests/test_brain_consistency.py` checks that every relative link resolves, that every
 topic file is reachable from `index.md`, that `README.md` lists them all, that no
-markdown file contains tabs, and that no inline `` `code` `` span is wrapped across a
-line break. Run it after editing:
+markdown file contains tabs, that no inline `` `code` `` span is wrapped across a
+line break, and that the per-thorn `AGENTS.md` note is still in `index.md`,
+`layout.md`, and `README.md`. Run it after editing:
 
 ```
 python3 -I tests/test_brain_consistency.py
 ```
 
-All five checks pass. (It briefly failed on a missing `driver.md`, linked from five
+All six checks pass. (It briefly failed on a missing `driver.md`, linked from five
 files but never committed; the user supplied the original and it is restored.)

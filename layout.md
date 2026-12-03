@@ -72,7 +72,12 @@ arrangements/<Arr>/<Thorn>/
   par/                      # example parameter files
   test/                     # testsuite parfiles + expected output
   doc/documentation.tex
+  [AGENTS.md]               # optional; see index.md
 ```
+
+`AGENTS.md`, when a thorn has one, sits at that thorn's root beside the CCL
+files. The flesh and the CST ignore it. What an assistant should do with the
+file is in [Per-thorn AGENTS.md](index.md#per-thorn-agentsmd).
 
 Thorn names: unique case-insensitively, start with a letter, `[A-Za-z0-9_]`,
 **≤ 27 characters**, `doc` is reserved. Dirs starting `#` or ending `~`/`.bak` are ignored.

@@ -90,6 +90,30 @@ depending on whether a bare `TEST { }` wrapper counts. The 70/53 split is unambi
 
 - (none)
 
+## Per-thorn AGENTS.md (2026-12-03)
+
+The user asked the brain to note that an individual thorn might have an
+`AGENTS.md` pointing at additional brain- or wiki-style documentation.
+
+Where the fact lives, per one-fact-one-place:
+
+- `index.md` section "Per-thorn AGENTS.md" owns the assistant instruction.
+  The assistant reads the index and then one topic file, so a note that lives
+  only in a topic file would be skipped on most tasks.
+- `layout.md` owns the path (thorn root, next to the CCL files) and the fact
+  that the flesh and the CST ignore the file.
+- `README.md` "How to use it" is the human-facing sentence. It points at the
+  index section.
+- The glossary row points at the index section and does not restate the rule.
+- No new topic file. The routing table and the README contents table are
+  unchanged.
+- `check_thorn_agents_md_noted` in `tests/test_brain_consistency.py` fails if
+  `index.md` stops saying the file can point at brain- or wiki-style
+  documentation, or if `layout.md` / `README.md` drop the name.
+
+`rg AGENTS.md` over the checkout on 2026-12-03 found no thorn that has one.
+The note stays prospective. Do not delete it because the tree has no example.
+
 ## Fact-check pass (2026-10-10)
 
 A verification pass over both new files against the flesh source, the live tracker and

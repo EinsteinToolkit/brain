@@ -30,6 +30,11 @@ against the routing table, and loads **one** topic file. The design target is mi
 context: the index is ~130 lines, and no single task should need more than one topic
 file on top of it.
 
+A thorn may contain an `AGENTS.md` that points at additional documentation of the
+same kind as this brain or a wiki.
+[index.md](index.md#per-thorn-agentsmd) tells the assistant to read that file
+when the thorn has one.
+
 Humans get the most out of `troubleshooting.md` (symptom → cause → fix) and
 `doc-traps.md` (where the shipped LaTeX will mislead you).
 

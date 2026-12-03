@@ -4,6 +4,15 @@ Entry point for an AI working on this codebase. **Read this file, then load
 exactly one topic file** from the routing table. Files are deliberately small and
 non-overlapping; do not load them all.
 
+## Per-thorn `AGENTS.md`
+
+A thorn may contain an `AGENTS.md` at its root
+(`arrangements/<Arrangement>/<Thorn>/AGENTS.md`; the directory listing is in
+[layout.md](layout.md)). When the thorn you are working on has one, read it.
+It can point at additional documentation of the same kind as this brain or a
+wiki. Follow those pointers for that thorn. Also load the one topic file the
+routing table names.
+
 ---
 
 ## The 30-second model
@@ -102,6 +111,7 @@ When two things disagree, believe them in this order:
 | **CCL** | Cactus Configuration Language — the four `*.ccl` thorn declaration files |
 | **CST** | Cactus Specification Tool (`lib/sbin/CST`) — parses CCL + ThornList, generates bindings |
 | **Thorn** | One compile unit / module |
+| **`AGENTS.md`** | Optional file at a thorn's root. See [Per-thorn AGENTS.md](#per-thorn-agentsmd) |
 | **Arrangement** | Directory grouping thorns; first half of `Arrangement/Thorn` |
 | **Implementation** | The *interface* name a thorn `implements:`; several thorns may implement the same one |
 | **Configuration** | A named build tree under `configs/` |
@@ -140,8 +150,9 @@ Rules for editing it:
 
 After editing, run `python3 -I tests/test_brain_consistency.py` — it checks that every
 relative link resolves, that every topic file is reachable from this routing table and
-listed in `README.md`, that no file contains tabs, and that no inline code span is
-wrapped across a line break.
+listed in `README.md`, that no file contains tabs, that no inline code span is
+wrapped across a line break, and that the per-thorn `AGENTS.md` note is still
+present here, in `layout.md`, and in `README.md`.
 
 `README.md` is the human-facing introduction to this directory; you do not need it.
 Licensed LGPL v2, same as the Cactus Flesh — see [COPYING](COPYING).

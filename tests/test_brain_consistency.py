@@ -3,7 +3,8 @@
 
 The brain is navigated by following links out of index.md, so a broken link or a
 topic file missing from the routing table silently costs a reader the file. These
-checks guard that wiring.
+checks guard that wiring. One check also keeps the per-thorn AGENTS.md note,
+which an assistant never sees if it drops out of the index.
 
 Run:  python3 -I tests/test_brain_consistency.py
 Exits non-zero and prints every failure; it never swallows an error.
@@ -83,6 +84,39 @@ def check_no_tab_indentation():
     return failures
 
 
+def check_thorn_agents_md_noted():
+    """index.md, layout.md and README.md still carry the per-thorn AGENTS.md note.
+
+    The assistant reads the index and then one topic file, so the instruction
+    has to stay in the index, and it has to say that the file can point at
+    further brain- or wiki-style documentation. layout.md owns the path.
+    README.md is the human-facing copy.
+    """
+    failures = []
+    index = (ROOT / "index.md").read_text(encoding="utf-8")
+    layout = (ROOT / "layout.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "AGENTS.md" not in layout:
+        failures.append("layout.md: thorn layout does not mention AGENTS.md")
+    if "AGENTS.md" not in readme:
+        failures.append("README.md: does not mention per-thorn AGENTS.md")
+    if "AGENTS.md" not in index:
+        failures.append("index.md: missing the per-thorn AGENTS.md note")
+        return failures
+    noted = False
+    for match in re.finditer(r"AGENTS\.md", index):
+        window = index[max(0, match.start() - 500): match.end() + 500].lower()
+        if "wiki" in window and "brain" in window:
+            noted = True
+            break
+    if not noted:
+        failures.append(
+            "index.md: AGENTS.md is mentioned without saying it can point at "
+            "further brain- or wiki-style documentation"
+        )
+    return failures
+
+
 def check_inline_code_spans_balanced():
     """No inline `code` span is wrapped across a line break.
 
@@ -110,6 +144,7 @@ CHECKS = (
     check_readme_lists_every_topic,
     check_no_tab_indentation,
     check_inline_code_spans_balanced,
+    check_thorn_agents_md_noted,
 )
 
 
