@@ -134,6 +134,12 @@ CarpetIOASCII::compact_format      = yes
 CarpetIOASCII::output_ghost_points = no
 ```
 
+The decomposition can also be the thing under test. Inter-component ghost exchange
+and prolongation across component boundaries happen only when a level has more than
+one component, so such a test usually needs `NPROCS 2` or more. Say in the parfile
+that it depends on the split, so nobody "simplifies" it to one process. See
+[driver.md](driver.md) → *Carpet*.
+
 ## Designing the thing
 
 Rules of thumb from the project's `Adding a test case` guidance. The two wiki pages give

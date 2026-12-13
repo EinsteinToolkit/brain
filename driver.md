@@ -254,6 +254,14 @@ Carpet wires PreSync into its `CallFunction` path; schedule groups such as
   Depth on all of that: [schedule-and-presync.md](schedule-and-presync.md).
 - **Companion thorns**: `CarpetLib`, `CarpetRegrid*`, `CarpetIO*`,
   `CarpetReduce`, `CarpetInterp*`, …
+- **Prolongation reads the parent's ghost zones.** The boundary-prolongation
+  send region (`CarpetLib/src/dh.cc`, grep `Boundary prolongation: Send`) need
+  only lie in the parent component's *exterior*, so with more than one
+  component per level the stencil reads ghost points between components.
+  Anything prolongated must therefore be synchronised on the parent first. Data
+  nobody SYNCs (MoL right-hand sides, scratch) is stale there, so a
+  prolongation source built from it needs its own sync (`CCTK_SyncGroup` from a
+  thorn, `ggf::sync_all` inside Carpet). Symptoms: [troubleshooting.md](troubleshooting.md).
 
 ### CarpetX (`CarpetX/CarpetX`)
 

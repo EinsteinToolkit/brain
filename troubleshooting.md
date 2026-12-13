@@ -65,6 +65,7 @@ Ordered by phase. For the full ExternalLibraries/GPU cases see
 | Want to stop at a coordinate time rather than an iteration | | `Cactus::terminate="time"` + `Cactus::cctk_final_time` instead of `cctk_itlast` |
 | Two `CCTK_ANALYSIS` routines trigger on the same variable and one never runs | By design — the first scheduled one wins | Give them different triggers |
 | Need the exact source a binary was built from | Not recoverable | Activate the `Formaline` thorn next time |
+| Carpet AMR convergence order drops (e.g. to ~1st order near refinement boundaries), results depend on the domain decomposition beyond roundoff, one component per level converges fine | A prolongation source was built on the parent from unsynchronised data, which is stale in the ghost zones between components | Synchronise it on the parent before prolonging. Reproduce with more than one component per level (e.g. 2 processes), `Carpet::poison_new_timelevels = yes`, `CarpetLib::poison_new_memory = yes`, and `NaNChecker` on the evolved variables. See [driver.md](driver.md) → *Carpet* |
 | A measured convergence order is noisy, saturates, or reports exactly 0 error | `IOBasic::outInfo_*` prints ~6 significant figures — far too few to resolve a fourth-order error, and it quantises small differences to zero | Print the quantity from your own thorn at full precision (`%.17g`), or output via `CarpetIOScalar`/`IOASCII` |
 
 ## Performance (not a failure, but usually a surprise)
